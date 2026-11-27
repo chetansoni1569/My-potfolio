@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-bg: #090711;
+  --color-secondary-bg: #151020;
+  --color-deep-purple: #241438;
+  --color-accent: #8054D6;
+  --color-magical-glow: #B99AFF;
+  --color-teal: #3E6B6E;
+  --color-gold: #C6A66A;
+  --color-text: #F1EBDD;
+  --color-secondary-text: #B99AFF;
+  --color-dark-purple: #151020;
+  --color-deep-violet: #241438;
+
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-tech: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #8054D6 #090711;
+}
+
+body {
+  background-color: #090711;
+  color: #F1EBDD;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+@media (min-width: 769px) {
+  body { cursor: none; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #090711; }
+::-webkit-scrollbar-thumb { background: #8054D6; border-radius: 3px; }
+
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+
+.magical-glow { box-shadow: 0 0 20px rgba(128, 84, 214, 0.3), 0 0 40px rgba(128, 84, 214, 0.1); }
+.gold-glow { box-shadow: 0 0 20px rgba(198, 166, 106, 0.3), 0 0 40px rgba(198, 166, 106, 0.1); }
+.text-glow { text-shadow: 0 0 20px rgba(185, 154, 255, 0.5), 0 0 40px rgba(185, 154, 255, 0.2); }
+.text-gold-glow { text-shadow: 0 0 20px rgba(198, 166, 106, 0.5), 0 0 40px rgba(198, 166, 106, 0.2); }
+
+.glass-effect {
+  background: rgba(21, 16, 32, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(198, 166, 106, 0.18);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+@keyframes mist-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -20px, 0) scale(1.08); }
+}
+@keyframes mist-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-25px, 25px, 0) scale(0.95); }
+}
+@keyframes rotateSpellCircle {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes rotateSpellCircleCounter {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-mist-1 { animation: mist-drift-1 24s ease-in-out infinite; }
+.animate-mist-2 { animation: mist-drift-2 30s ease-in-out infinite; }
+.animate-spell-circle { animation: rotateSpellCircle 90s linear infinite; }
+.animate-spell-circle-reverse { animation: rotateSpellCircleCounter 120s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.section-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px;
+}
+@media (min-width: 768px) { .section-container { padding: 120px 40px; } }
+@media (min-width: 1024px) { .section-container { padding: 120px 80px; } }
